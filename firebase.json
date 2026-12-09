@@ -10,6 +10,15 @@
       ]
     },
     {
+      "site": "nvhrds5f4js6rg",
+      "public": "nvhrds5f4js6rg",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    },
+    {
   "site": "njdksghdf",
   "public": "njdksghdf",
   "ignore": [
