@@ -35,6 +35,22 @@
   ]
 },
     {
+  "site": "5ges7uks6e7u6s",
+  "public": "5ges7uks6e7u6s",
+  "ignore": [
+    "firebase.json",
+    "**/.*",
+    "**/node_modules/**"
+  ],
+  "redirects": [
+    {
+      "source": "/pic",
+      "destination": "https://nureff.com/1/6164/6164/1.jpg",
+      "type": 302
+    }
+  ]
+},
+    {
   "site": "d5k4qz47kyze45",
   "public": "d5k4qz47kyze45",
   "ignore": [
