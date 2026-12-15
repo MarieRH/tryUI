@@ -18,15 +18,16 @@
         "**/node_modules/**"
       ]
     },
-    {
-      "site": "5d4gtk46ryr5j",
-      "public": "5d4gtk46ryr5j",
+     {
+      "site": "5d4gtk46ryr5js",
+      "public": "5d4gtk46ryr5js",
       "ignore": [
         "firebase.json",
         "**/.*",
         "**/node_modules/**"
       ]
     },
+   
     {
   "site": "f45d8hg6rtjh46",
   "public": "f45d8hg6rtjh46",
