@@ -361,6 +361,17 @@
           "type": 302
         }
       ]
+    },
+    {
+      "target": "lg68476jrd1",
+      "public": "lg68476jrd1",
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://upload.cc/i1/2026/09/25/HgbYcd.png",
+          "type": 302
+        }
+      ]
     }
   ]
 }
