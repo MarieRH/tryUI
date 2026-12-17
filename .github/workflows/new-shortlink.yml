@@ -1,0 +1,152 @@
+name: New shortlink
+
+# Run it from: GitHub repo > Actions > "New shortlink" > Run workflow
+# It creates the Hosting site, writes <slug>/index.html, updates firebase.json
+# and .firebaserc, deploys that site, then commits the changes back to the repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Site ID = folder name (a-z, 0-9, hyphen; 6 to 30 chars; must be unique worldwide)"
+        required: true
+        type: string
+      url:
+        description: "Destination URL (https://...)"
+        required: true
+        type: string
+      redirect_type:
+        description: "Redirect type"
+        required: true
+        type: choice
+        options:
+          - "302"
+          - "301"
+        default: "302"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shortlinks
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: tryui-105ff
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Inputs go through env vars (never inline in the script) to avoid injection.
+      - name: Generate index.html, firebase.json and .firebaserc
+        env:
+          SLUG: ${{ inputs.slug }}
+          TARGET_URL: ${{ inputs.url }}
+          RTYPE: ${{ inputs.redirect_type }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, pathlib, re, sys
+
+          slug = os.environ["SLUG"].strip().lower()
+          url = os.environ["TARGET_URL"].strip()
+          code = int(os.environ["RTYPE"])
+          project = os.environ["PROJECT_ID"]
+
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,28}[a-z0-9]", slug):
+              sys.exit("Invalid slug: use a-z, 0-9, '-', 6 to 30 chars, no leading/trailing '-'")
+          if slug in {"public", "functions", "node_modules"}:
+              sys.exit(f"'{slug}' is a reserved folder name")
+          if not re.fullmatch(r"https?://[^\s\"'<>]+", url):
+              sys.exit("Invalid URL: it must start with http:// or https:// and have no spaces")
+
+          # 1) <slug>/index.html (fallback page, the real redirect is in firebase.json)
+          safe = html.escape(url, quote=True)
+          js = json.dumps(url).replace("</", "<\\/")
+          page = f"""<!doctype html>
+          <html>
+          <head>
+          <meta charset="utf-8">
+          <meta name="robots" content="noindex">
+          <meta http-equiv="refresh" content="0;url={safe}">
+          <link rel="canonical" href="{safe}">
+          <title>Redirecting...</title>
+          <script>location.replace({js});</script>
+          </head>
+          <body><a href="{safe}">Continue</a></body>
+          </html>
+          """
+          page = "\n".join(line.lstrip() for line in page.splitlines()) + "\n"
+          folder = pathlib.Path(slug)
+          folder.mkdir(exist_ok=True)
+          (folder / "index.html").write_text(page, encoding="utf-8")
+
+          # 2) firebase.json: add (or replace) this site's entry
+          fj = pathlib.Path("firebase.json")
+          cfg = json.loads(fj.read_text()) if fj.exists() else {}
+          hosting = cfg.get("hosting", [])
+          if isinstance(hosting, dict):
+              hosting = [hosting]
+          hosting = [e for e in hosting if e.get("target") != slug and e.get("site") != slug]
+          hosting.append({
+              "target": slug,
+              "public": slug,
+              "redirects": [{"source": "**", "destination": url, "type": code}],
+          })
+          cfg["hosting"] = hosting
+          fj.write_text(json.dumps(cfg, indent=2) + "\n")
+
+          # 3) .firebaserc: map target -> site id
+          rc = pathlib.Path(".firebaserc")
+          d = json.loads(rc.read_text()) if rc.exists() else {}
+          d.setdefault("projects", {}).setdefault("default", project)
+          d.setdefault("targets", {}).setdefault(project, {}).setdefault("hosting", {})[slug] = [slug]
+          rc.write_text(json.dumps(d, indent=2) + "\n")
+          PY
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Authenticate with the service account
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Create the Hosting site if it does not exist
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          SLUG="$(echo "$SLUG" | tr '[:upper:]' '[:lower:]' | xargs)"
+          if firebase hosting:sites:get "$SLUG" --project "$PROJECT_ID" >/dev/null 2>&1; then
+            echo "Site $SLUG already exists"
+          else
+            firebase hosting:sites:create "$SLUG" --project "$PROJECT_ID"
+          fi
+
+      - name: Deploy
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          SLUG="$(echo "$SLUG" | tr '[:upper:]' '[:lower:]' | xargs)"
+          firebase deploy --only "hosting:$SLUG" --project "$PROJECT_ID" --non-interactive
+
+      - name: Commit changes back to the repo
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          SLUG="$(echo "$SLUG" | tr '[:upper:]' '[:lower:]' | xargs)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "$SLUG" firebase.json .firebaserc
+          git commit -m "Add shortlink $SLUG" || echo "Nothing to commit"
+          git push
+          echo "Live: https://$SLUG.web.app" >> "$GITHUB_STEP_SUMMARY"
