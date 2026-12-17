@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "YOUR-PROJECT-ID"
+  },
+  "targets": {
+    "tryui-105ff": {
+      "hosting": {
+        "wikipedialink": [
+          "wikipedialink"
+        ]
+      }
+    }
   }
 }

@@ -18,7 +18,7 @@
         "**/node_modules/**"
       ]
     },
-     {
+    {
       "site": "5d4gtk46ryr5js",
       "public": "5d4gtk46ryr5js",
       "ignore": [
@@ -28,117 +28,117 @@
       ]
     },
     {
-  "site": "4f4668687sedtg",
-  "public": "4f4668687sedtg",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
+      "site": "4f4668687sedtg",
+      "public": "4f4668687sedtg",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
+      "site": "87h68768476es7h",
+      "public": "87h68768476es7h",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-  "site": "87h68768476es7h",
-  "public": "87h68768476es7h",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
+      "site": "f54g7dr5h68",
+      "public": "f54g7dr5h68",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
+      "site": "4jf6sd6f88hr",
+      "public": "4jf6sd6f88hr",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-  "site": "f54g7dr5h68",
-  "public": "f54g7dr5h68",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
+      "site": "f45d8hg6rtjh46",
+      "public": "f45d8hg6rtjh46",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
-   {
-  "site": "4jf6sd6f88hr",
-  "public": "4jf6sd6f88hr",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
+      "site": "5ges7uks6e7u6s",
+      "public": "5ges7uks6e7u6s",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
-    {
-  "site": "f45d8hg6rtjh46",
-  "public": "f45d8hg6rtjh46",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
-    {
-  "site": "5ges7uks6e7u6s",
-  "public": "5ges7uks6e7u6s",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
-    {
-  "site": "d5k4qz47kyze45",
-  "public": "d5k4qz47kyze45",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
+      "site": "d5k4qz47kyze45",
+      "public": "d5k4qz47kyze45",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
       "site": "nvhrds5f4js6rg",
       "public": "nvhrds5f4js6rg",
@@ -149,57 +149,58 @@
       ]
     },
     {
-  "site": "njdksghdf",
-  "public": "njdksghdf",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "http://bobsus.com/90/1233/3074/1.jpg",
-      "type": 302
-    }
-  ]
-},{
-  "site": "24gfh54hr58y",
-  "public": "24gfh54hr58y",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "https://nureff.com/1/6164/6164/1.jpg",
-      "type": 302
-    }
-  ]
-},
-    {
-  "site": "d8fg476dr87h",
-  "public": "d8fg476dr87h",
-  "ignore": [
-    "firebase.json",
-    "**/.*",
-    "**/node_modules/**"
-  ],
-  "redirects": [
-    {
-      "source": "/pic",
-      "destination": "https://caget.asia/1/7250/7250/1.jpg",
-      "type": 302
+      "site": "njdksghdf",
+      "public": "njdksghdf",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "http://bobsus.com/90/1233/3074/1.jpg",
+          "type": 302
+        }
+      ]
     },
     {
-      "source": "/picc",
-      "destination": "https://caget.asia/1/7243/7243/1.jpg",
-      "type": 302
-    }
-  ]
-},
+      "site": "24gfh54hr58y",
+      "public": "24gfh54hr58y",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://nureff.com/1/6164/6164/1.jpg",
+          "type": 302
+        }
+      ]
+    },
+    {
+      "site": "d8fg476dr87h",
+      "public": "d8fg476dr87h",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/pic",
+          "destination": "https://caget.asia/1/7250/7250/1.jpg",
+          "type": 302
+        },
+        {
+          "source": "/picc",
+          "destination": "https://caget.asia/1/7243/7243/1.jpg",
+          "type": 302
+        }
+      ]
+    },
     {
       "site": "seyhdrejh",
       "public": "seyhdrejh",
@@ -218,7 +219,7 @@
         "**/node_modules/**"
       ]
     },
-     {
+    {
       "site": "nbrtipqzbgsd",
       "public": "nbrtipqzbgsd",
       "ignore": [
@@ -245,7 +246,6 @@
         "**/node_modules/**"
       ]
     },
-
     {
       "site": "dsrgsdrjh",
       "public": "dsrgsdrjh",
@@ -316,6 +316,17 @@
         "firebase.json",
         "**/.*",
         "**/node_modules/**"
+      ]
+    },
+    {
+      "target": "wikipedialink",
+      "public": "wikipedialink",
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://fr.wikipedia.org/wiki/Wikip%C3%A9dia:Accueil_principal",
+          "type": 302
+        }
       ]
     }
   ]
