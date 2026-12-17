@@ -350,6 +350,17 @@
           "type": 302
         }
       ]
+    },
+    {
+      "target": "lg68476jrd",
+      "public": "lg68476jrd",
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://idestis.info/redirect.html?od=1impshort6b24103977a9f_vl_actvl_1kkk.cqchM.Yzzzyr10aru35ac111_xn2036.4744vd3d3d3gxNDNmNjJj0s5tng",
+          "type": 302
+        }
+      ]
     }
   ]
 }
